@@ -1,0 +1,570 @@
+{
+  "title": "Business Simulation – Input Form",
+  "subtitle": "Enter your business data to simulate future performance, forecast revenue, and analyze profitability under uncertainty.",
+  "sections": [
+    {
+      "id": "team_business",
+      "number": 1,
+      "title": "Team & Business",
+      "icon": "Building2",
+      "helper": "Select your team and reporting period. Each team maps automatically to a company.",
+      "required_label": "Required",
+      "default_open": true
+    },
+    {
+      "id": "sales_revenue",
+      "number": 2,
+      "title": "Sales & Revenue",
+      "icon": "IndianRupee",
+      "helper": "Enter units sold and revenue for this reporting period.",
+      "required_label": "Required",
+      "default_open": true
+    },
+    {
+      "id": "customer_demand",
+      "number": 3,
+      "title": "Customer Demand",
+      "icon": "Users",
+      "helper": "Demand and customer metrics drive growth and retention forecasts.",
+      "required_label": "Required",
+      "default_open": true
+    },
+    {
+      "id": "inventory_supply",
+      "number": 4,
+      "title": "Inventory & Supply",
+      "icon": "Package",
+      "helper": "Inventory and supplier data help estimate fluctuations in production costs and supply-chain risk.",
+      "required_label": "Optional",
+      "default_open": false
+    },
+    {
+      "id": "operational_expenses",
+      "number": 5,
+      "title": "Operational Expenses",
+      "icon": "Receipt",
+      "helper": "Do not include marketing here. Enter marketing in Section 6.",
+      "required_label": "Required",
+      "default_open": true
+    },
+    {
+      "id": "marketing",
+      "number": 6,
+      "title": "Marketing",
+      "icon": "Megaphone",
+      "helper": "Marketing data helps estimate the effect of campaigns on customer acquisition and future revenue.",
+      "required_label": "Optional",
+      "default_open": false
+    },
+    {
+      "id": "pricing",
+      "number": 7,
+      "title": "Pricing",
+      "icon": "Tag",
+      "helper": "Pricing information helps analyze strategies and their effect on revenue, profit and demand.",
+      "required_label": "Required",
+      "default_open": true
+    }
+  ],
+  "fields": [
+    {
+      "key": "team",
+      "label": "Team Selection",
+      "section": "team_business",
+      "type": "select",
+      "unit": "",
+      "required": true,
+      "options": ["Team A", "Team B", "Team C", "Team D"],
+      "helper": "Each team maps to one company (auto-created on first entry)."
+    },
+    {
+      "key": "business_name",
+      "label": "Business Name",
+      "section": "team_business",
+      "type": "text",
+      "unit": "",
+      "required": false,
+      "helper": "Optional brand or startup name."
+    },
+    {
+      "key": "industry",
+      "label": "Industry",
+      "section": "team_business",
+      "type": "select",
+      "unit": "",
+      "required": false,
+      "options": ["Food & Beverage", "Retail", "Manufacturing", "E-commerce", "Services", "Other"],
+      "helper": "Links your entry to the matching sector rules."
+    },
+    {
+      "key": "period_type",
+      "label": "Reporting Period",
+      "section": "team_business",
+      "type": "select",
+      "unit": "",
+      "required": true,
+      "default": "Monthly",
+      "options": ["Daily", "Weekly", "Monthly"],
+      "helper": "Values are normalised to monthly equivalents for simulation."
+    },
+    {
+      "key": "period_start",
+      "label": "Period Start Date",
+      "section": "team_business",
+      "type": "date",
+      "unit": "",
+      "required": true,
+      "helper": "Start date of this reporting period."
+    },
+    {
+      "key": "period_end",
+      "label": "Period End Date",
+      "section": "team_business",
+      "type": "date",
+      "unit": "",
+      "required": true,
+      "helper": "Must be on or after start date and not in the future."
+    },
+
+    {
+      "key": "units_sold",
+      "label": "Total Units Sold",
+      "section": "sales_revenue",
+      "type": "int",
+      "unit": "units",
+      "required": true,
+      "min": 0,
+      "helper": "Number of units or orders sold in this period."
+    },
+    {
+      "key": "sales_revenue",
+      "label": "Total Sales Revenue",
+      "section": "sales_revenue",
+      "type": "currency",
+      "unit": "₹",
+      "required": true,
+      "min": 0,
+      "helper": "Gross sales revenue in Indian Rupees (₹)."
+    },
+    {
+      "key": "orders_received",
+      "label": "Orders Received",
+      "section": "sales_revenue",
+      "type": "int",
+      "unit": "orders",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "orders_cancelled",
+      "label": "Orders Cancelled",
+      "section": "sales_revenue",
+      "type": "int",
+      "unit": "orders",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "orders_returned",
+      "label": "Orders Returned",
+      "section": "sales_revenue",
+      "type": "int",
+      "unit": "orders",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "discount_pct",
+      "label": "Discounts Offered",
+      "section": "sales_revenue",
+      "type": "percent",
+      "unit": "%",
+      "required": false,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "revenue_online",
+      "label": "Revenue from Online Sales",
+      "section": "sales_revenue",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "revenue_offline",
+      "label": "Revenue from Offline Sales",
+      "section": "sales_revenue",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+
+    {
+      "key": "current_demand",
+      "label": "Current Demand",
+      "section": "customer_demand",
+      "type": "int",
+      "unit": "units/period",
+      "required": true,
+      "min": 0,
+      "helper": "Current customer demand in units or orders per period."
+    },
+    {
+      "key": "expected_demand",
+      "label": "Expected Demand",
+      "section": "customer_demand",
+      "type": "int",
+      "unit": "units/period",
+      "required": true,
+      "min": 0,
+      "helper": "Planned or expected demand per period."
+    },
+    {
+      "key": "customer_enquiries",
+      "label": "Total Customer Enquiries",
+      "section": "customer_demand",
+      "type": "int",
+      "unit": "enquiries",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "new_customers",
+      "label": "New Customers Acquired",
+      "section": "customer_demand",
+      "type": "int",
+      "unit": "customers",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "repeat_customers",
+      "label": "Repeat Customers",
+      "section": "customer_demand",
+      "type": "int",
+      "unit": "customers",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "avg_orders_per_customer",
+      "label": "Average Orders per Customer",
+      "section": "customer_demand",
+      "type": "float",
+      "unit": "orders",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "retention_rate_pct",
+      "label": "Customer Retention Rate",
+      "section": "customer_demand",
+      "type": "percent",
+      "unit": "%",
+      "required": false,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "key": "complaints",
+      "label": "Customer Complaints",
+      "section": "customer_demand",
+      "type": "int",
+      "unit": "complaints",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "satisfaction_score",
+      "label": "Customer Satisfaction Score",
+      "section": "customer_demand",
+      "type": "rating",
+      "unit": "/ 10",
+      "required": false,
+      "min": 0,
+      "max": 10
+    },
+
+    {
+      "key": "raw_material_purchased_qty",
+      "label": "Raw Materials Purchased",
+      "section": "inventory_supply",
+      "type": "float",
+      "unit": "units",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "purchase_cost",
+      "label": "Total Purchase Cost",
+      "section": "inventory_supply",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "inventory_value",
+      "label": "Current Inventory Value",
+      "section": "inventory_supply",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "stock_consumed_qty",
+      "label": "Stock Consumed",
+      "section": "inventory_supply",
+      "type": "float",
+      "unit": "units",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "stock_wasted_qty",
+      "label": "Stock Wasted / Expired",
+      "section": "inventory_supply",
+      "type": "float",
+      "unit": "units",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "supplier_cost_change_pct",
+      "label": "Supplier Cost Change",
+      "section": "inventory_supply",
+      "type": "percent",
+      "unit": "%",
+      "required": false,
+      "min": -100,
+      "max": 500,
+      "helper": "Can be negative (e.g. -5%) or positive (e.g. +12%)."
+    },
+    {
+      "key": "supplier_delay_days",
+      "label": "Supplier Delivery Delay",
+      "section": "inventory_supply",
+      "type": "int",
+      "unit": "days",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "stock_shortage_qty",
+      "label": "Current Stock Shortage",
+      "section": "inventory_supply",
+      "type": "float",
+      "unit": "units",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "expected_raw_material_cost",
+      "label": "Expected Raw Material Cost",
+      "section": "inventory_supply",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+
+    {
+      "key": "fixed_costs",
+      "label": "Total Fixed Costs",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": true,
+      "min": 0,
+      "helper": "Auto-filled from Salaries + Rent + Utilities + Maintenance + Other unless entered manually."
+    },
+    {
+      "key": "variable_costs",
+      "label": "Total Variable Costs",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": true,
+      "min": 0,
+      "helper": "Auto-filled from Delivery + Packaging unless entered manually."
+    },
+    {
+      "key": "salaries",
+      "label": "Employee Salaries",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "rent",
+      "label": "Rent",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "utilities",
+      "label": "Electricity & Utilities",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "delivery_expenses",
+      "label": "Delivery Expenses",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "packaging_costs",
+      "label": "Packaging Costs",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "maintenance",
+      "label": "Maintenance Expenses",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "other_opex",
+      "label": "Other Operational Expenses",
+      "section": "operational_expenses",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+
+    {
+      "key": "marketing_spend",
+      "label": "Total Marketing Expenditure",
+      "section": "marketing",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "social_ads_cost",
+      "label": "Social Ads Cost",
+      "section": "marketing",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "influencer_cost",
+      "label": "Influencer / Brand Cost",
+      "section": "marketing",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "promo_discounts",
+      "label": "Promotional Offers Cost",
+      "section": "marketing",
+      "type": "currency",
+      "unit": "₹",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "campaigns_count",
+      "label": "Number of Campaigns",
+      "section": "marketing",
+      "type": "int",
+      "unit": "campaigns",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "customers_from_campaigns",
+      "label": "Customers Acquired from Campaigns",
+      "section": "marketing",
+      "type": "int",
+      "unit": "customers",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "campaign_conversion_pct",
+      "label": "Campaign Conversion Rate",
+      "section": "marketing",
+      "type": "percent",
+      "unit": "%",
+      "required": false,
+      "min": 0,
+      "max": 100
+    },
+
+    {
+      "key": "current_price",
+      "label": "Current Selling Price",
+      "section": "pricing",
+      "type": "currency",
+      "unit": "₹/unit",
+      "required": true,
+      "min": 0
+    },
+    {
+      "key": "production_cost_per_unit",
+      "label": "Production Cost per Unit",
+      "section": "pricing",
+      "type": "currency",
+      "unit": "₹/unit",
+      "required": true,
+      "min": 0
+    },
+    {
+      "key": "previous_price",
+      "label": "Previous Selling Price",
+      "section": "pricing",
+      "type": "currency",
+      "unit": "₹/unit",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "proposed_price",
+      "label": "Proposed Selling Price",
+      "section": "pricing",
+      "type": "currency",
+      "unit": "₹/unit",
+      "required": false,
+      "min": 0
+    },
+    {
+      "key": "competitor_avg_price",
+      "label": "Competitor Average Price",
+      "section": "pricing",
+      "type": "currency",
+      "unit": "₹/unit",
+      "required": false,
+      "min": 0
+    }
+  ]
+}

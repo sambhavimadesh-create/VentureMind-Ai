@@ -1,0 +1,54 @@
+{
+  "implemented_rules": {
+    "CMN-FIN-001": {"fn": "eval_revenue_attainment", "simulation_based": false, "field_link": "/entry?focus=sales_revenue"},
+    "CMN-FIN-002": {"fn": "eval_net_revenue_leakage", "simulation_based": false, "field_link": "/entry?focus=discount_pct"},
+    "CMN-FIN-003": {"fn": "eval_cogs_ratio", "simulation_based": false, "field_link": "/entry?focus=production_cost_per_unit"},
+    "CMN-FIN-004": {"fn": "eval_gross_margin", "simulation_based": false, "field_link": "/entry?focus=current_price"},
+    "CMN-FIN-005": {"fn": "eval_operating_margin", "simulation_based": false, "field_link": "/entry?focus=fixed_costs"},
+    "CMN-FIN-006": {"fn": "eval_net_margin", "simulation_based": false, "field_link": "/entry?focus=fixed_costs"},
+    "CMN-FIN-007": {"fn": "eval_fixed_cost_ratio", "simulation_based": false, "field_link": "/entry?focus=fixed_costs"},
+    "CMN-FIN-008": {"fn": "eval_variable_cost_ratio", "simulation_based": false, "field_link": "/entry?focus=variable_costs"},
+    "CMN-FIN-009": {"fn": "eval_contribution_margin", "simulation_based": false, "field_link": "/entry?focus=current_price"},
+    "CMN-FIN-010": {"fn": "eval_margin_of_safety", "simulation_based": false, "field_link": "/entry?focus=expected_demand"},
+    "CMN-FIN-011": {"fn": "eval_roi_annualised", "simulation_based": false, "field_link": "/setup?card=financial_details&field=initial_capital"},
+    "CMN-FIN-023": {"fn": "eval_sim_profit_positive", "simulation_based": true, "field_link": "/simulation"},
+
+    "CMN-PRC-002": {"fn": "eval_cost_plus_markup", "simulation_based": false, "field_link": "/entry?focus=current_price"},
+    "CMN-PRC-003": {"fn": "eval_competitor_price_gap", "simulation_based": false, "field_link": "/entry?focus=competitor_avg_price"},
+    "CMN-PRC-006": {"fn": "eval_volume_attainment", "simulation_based": false, "field_link": "/entry?focus=units_sold"},
+    "CMN-PRC-008": {"fn": "eval_discount_depth", "simulation_based": false, "field_link": "/entry?focus=discount_pct"},
+
+    "CMN-CST-001": {"fn": "eval_raw_material_share", "simulation_based": false, "field_link": "/entry?focus=purchase_cost"},
+    "CMN-CST-003": {"fn": "eval_salary_share", "simulation_based": false, "field_link": "/entry?focus=salaries"},
+    "CMN-CST-004": {"fn": "eval_rent_share", "simulation_based": false, "field_link": "/entry?focus=rent"},
+    "CMN-CST-005": {"fn": "eval_utilities_share", "simulation_based": false, "field_link": "/entry?focus=utilities"},
+    "CMN-CST-007": {"fn": "eval_delivery_share", "simulation_based": false, "field_link": "/entry?focus=delivery_expenses"},
+    "CMN-CST-009": {"fn": "eval_packaging_share", "simulation_based": false, "field_link": "/entry?focus=packaging_costs"},
+    "CMN-CST-010": {"fn": "eval_maintenance_share", "simulation_based": false, "field_link": "/entry?focus=maintenance"},
+    "CMN-CST-012": {"fn": "eval_marketing_share", "simulation_based": false, "field_link": "/entry?focus=marketing_spend"},
+
+    "CMN-CSH-011": {"fn": "eval_cash_runway", "simulation_based": true, "field_link": "/setup?card=financial_details&field=initial_capital"},
+    "CMN-CSH-012": {"fn": "eval_sim_insolvency_risk", "simulation_based": true, "field_link": "/simulation"},
+
+    "CMN-INV-002": {"fn": "eval_fill_rate", "simulation_based": false, "field_link": "/entry?focus=units_sold"},
+    "CMN-INV-011": {"fn": "eval_wastage_pct", "simulation_based": false, "field_link": "/entry?focus=stock_wasted_qty"},
+
+    "CMN-WRK-001": {"fn": "eval_staffing_coverage", "simulation_based": false, "field_link": "/setup?card=team_attendance&field=total_employees"},
+    "CMN-WRK-002": {"fn": "eval_salary_share", "simulation_based": false, "field_link": "/entry?focus=salaries"},
+
+    "CMN-MKT-001": {"fn": "eval_marketing_share", "simulation_based": false, "field_link": "/entry?focus=marketing_spend"},
+    "CMN-MKT-005": {"fn": "eval_retention_rate", "simulation_based": false, "field_link": "/entry?focus=retention_rate_pct"},
+    "CMN-MKT-009": {"fn": "eval_csat_pct", "simulation_based": false, "field_link": "/entry?focus=satisfaction_score"},
+    "CMN-MKT-010": {"fn": "eval_complaint_pct", "simulation_based": false, "field_link": "/entry?focus=complaints"},
+
+    "CMN-OPS-001": {"fn": "eval_capacity_utilisation", "simulation_based": false, "field_link": "/setup?card=operations&field=production_capacity"},
+
+    "CMN-RSK-001": {"fn": "eval_sim_demand_decline", "simulation_based": true, "field_link": "/simulation"},
+    "CMN-RSK-002": {"fn": "eval_sim_demand_cv", "simulation_based": true, "field_link": "/simulation"},
+
+    "SEC-S32-01": {"fn": "eval_rent_share", "simulation_based": false, "field_link": "/entry?focus=rent"},
+    "SEC-S33-03": {"fn": "eval_raw_material_share", "simulation_based": false, "field_link": "/entry?focus=purchase_cost"},
+    "SEC-S34-01": {"fn": "eval_food_cost_pct", "simulation_based": false, "field_link": "/entry?focus=purchase_cost"},
+    "SEC-S34-05": {"fn": "eval_wastage_pct", "simulation_based": false, "field_link": "/entry?focus=stock_wasted_qty"}
+  }
+}
